@@ -1,0 +1,9 @@
+{
+  "_comment": "How long stories stay on the front page. A story is removed once it is older than max_age_days (by its data-published date), and each column keeps at most max_items, newest first. Applied daily by scripts/prune-expired.js.",
+  "columns": {
+    "National Issues": { "max_age_days": 60, "max_items": 12 },
+    "State Issues": { "max_age_days": 60, "max_items": 12 },
+    "Conservation News & Field Reports": { "max_age_days": 45, "max_items": 12 },
+    "Featured Outdoor Writing": { "max_age_days": 120, "max_items": 12 }
+  }
+}

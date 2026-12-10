@@ -162,10 +162,7 @@ class PublicTrustApp {
         twoDaysAgo.setDate(twoDaysAgo.getDate() - 2);
         
         document.querySelectorAll('.news-item').forEach(item => {
-            const dateElement = item.querySelector('.date');
-            if (!dateElement) return;
-            
-            const articleDate = this.parseArticleDate(dateElement.textContent.trim());
+            const articleDate = this.itemDate(item);
             if (!articleDate) return;
             
             const timeframe = this.getTimeframe(articleDate, today, yesterday, twoDaysAgo);
@@ -173,6 +170,18 @@ class PublicTrustApp {
                 item.classList.add('recent-article');
             }
         });
+    }
+
+    // A story's date: the full data-published="YYYY-MM-DD" date when present,
+    // otherwise parsed from the visible date text (which has no year).
+    itemDate(item) {
+        const published = item.getAttribute('data-published');
+        if (published && /^\d{4}-\d{2}-\d{2}$/.test(published)) {
+            const date = new Date(published + 'T12:00:00');
+            if (!isNaN(date.getTime())) return date;
+        }
+        const dateText = item.querySelector('.date')?.textContent?.trim() || '';
+        return dateText ? this.parseArticleDate(dateText) : null;
     }
 
     parseArticleDate(dateText) {
@@ -273,8 +282,7 @@ class PublicTrustApp {
                 if (items.length <= 1) return;
 
                 const sortable = items.map(item => {
-                    const dateText = item.querySelector('.date')?.textContent?.trim() || '';
-                    const parsedDate = this.parseArticleDate(dateText);
+                    const parsedDate = this.itemDate(item);
                     return { item, time: parsedDate ? parsedDate.getTime() : 0 };
                 });
 

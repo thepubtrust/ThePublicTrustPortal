@@ -294,7 +294,7 @@ function renderArticle(a) {
     if (a.state) meta.push(`<span class="tag-state">${esc(a.state)}</span>`);
   }
   return `
-<article class="news-item">
+<article class="news-item" data-published="${a.published_date}">
                             <h4><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.headline)}</a></h4>
                             <div class="item-meta">
                                 ${meta.join("\n                                ")}
