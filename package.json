@@ -1,0 +1,16 @@
+{
+  "name": "the-public-trust",
+  "private": true,
+  "description": "Automation scripts for The Public Trust",
+  "scripts": {
+    "discover": "node .github/scripts/discover-articles.mjs",
+    "discover:dry": "node .github/scripts/discover-articles.mjs --dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "zod": "^4.6.7"
+  }
+}
