@@ -639,10 +639,16 @@ body {
 
 .site-logo {
   display: block;
-  width: 100%;
-  max-width: min(480px, 100%);
+  width: 220px;
+  max-width: 100%;
   height: auto;
   margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .site-logo {
+    width: 180px;
+  }
 }
 
 /* Main Content */
