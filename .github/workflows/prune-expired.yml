@@ -20,12 +20,14 @@ jobs:
           node-version: '20'
       - name: Prune expired items
         run: node scripts/prune-expired.js
+      - name: Rebuild RSS feed
+        run: node scripts/build-feed.js
       - name: Commit and push if changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "$(git status --porcelain)" ]; then
-            git add index.html
+            git add index.html feed.xml
             git commit -m "chore: prune expired items"
             git push
           else

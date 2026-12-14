@@ -2718,3 +2718,175 @@ span.tag-news-analysis {
 
 
 }
+/* ===== COMMENT CARDS v2: summary, actions, urgency (Dec 2026) ===== */
+/* Cards are <article> elements now, not whole-card links, so they can hold
+   several actions. These rules come last to override the older PCO rules. */
+.public-comment-opportunities .section-intro {
+  max-width: 760px;
+  margin: calc(-1 * var(--space-8)) auto var(--space-20);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.public-comment-opportunities .comment-opportunities-grid {
+  gap: var(--space-12);
+}
+
+.public-comment-opportunities .comment-opportunities-grid .comment-opportunity {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center !important;
+  gap: var(--space-8) var(--space-16);
+  text-align: left !important;
+  cursor: default;
+  border-left: 4px solid var(--color-light-brown);
+  scroll-margin-top: var(--space-24);
+}
+
+.public-comment-opportunities .comment-opportunity:hover {
+  transform: none;
+}
+
+.public-comment-opportunities .comment-opportunity:target {
+  outline: 2px solid var(--color-sage-green);
+}
+
+.public-comment-opportunities .comment-opportunity .opportunity-title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.public-comment-opportunities .comment-opportunity .opportunity-title a:hover {
+  color: var(--color-sage-green);
+  text-decoration: underline;
+}
+
+.public-comment-opportunities .opportunity-summary,
+.public-comment-opportunities .opportunity-actions {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.public-comment-opportunities .opportunity-summary {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.public-comment-opportunities .opportunity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+}
+
+.opportunity-actions .btn-comment,
+.opportunity-actions .btn-read,
+.opportunity-actions .btn-calendar {
+  display: inline-block;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.opportunity-actions .btn-comment {
+  background-color: var(--color-sage-green);
+  color: var(--color-white);
+}
+
+.opportunity-actions .btn-comment:hover {
+  background-color: #56715a;
+}
+
+.opportunity-actions .btn-read,
+.opportunity-actions .btn-calendar {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background-color: transparent;
+}
+
+.opportunity-actions .btn-read:hover,
+.opportunity-actions .btn-calendar:hover {
+  background-color: var(--color-secondary);
+}
+
+.opportunity-actions .docket {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Closing within 7 days */
+.public-comment-opportunities .comment-opportunity.closing-soon {
+  border-left-color: #C0392B;
+}
+
+.public-comment-opportunities .comment-opportunity.closing-soon .deadline {
+  background-color: #C0392B !important;
+}
+
+/* Calls to action under news stories */
+.news-item .take-action {
+  display: inline-block;
+  margin-top: var(--space-6);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-sage-green);
+  text-decoration: none;
+}
+
+.news-item .take-action:hover {
+  text-decoration: underline;
+}
+
+/* Source type labels */
+.item-meta .source-type {
+  font-size: var(--font-size-xs);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+
+.item-meta .source-type-agency { border-color: #4a6fa5; color: #3b5a86; }
+.item-meta .source-type-advocacy { border-color: #b07d3a; color: #8a5f27; }
+.item-meta .source-type-opinion { border-color: #7a6a8f; color: #5e5170; }
+
+/* Footer links */
+.site-footer .footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin: var(--space-12) 0;
+  font-size: var(--font-size-sm);
+}
+
+.site-footer .footer-links a {
+  color: var(--color-sage-green);
+}
+
+@media (max-width: 768px) {
+  .public-comment-opportunities .comment-opportunities-grid .comment-opportunity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .public-comment-opportunities .comment-opportunities-grid .comment-opportunity .opportunity-meta span {
+    max-width: none !important;
+  }
+  .public-comment-opportunities .section-intro {
+    padding: 0 var(--space-16);
+  }
+}
+
+/* Keep title, tags, summary, actions in source order (older mobile rules set order on title/meta). */
+.public-comment-opportunities .comment-opportunities-grid .comment-opportunity .opportunity-title,
+.public-comment-opportunities .comment-opportunities-grid .comment-opportunity .opportunity-meta,
+.public-comment-opportunities .comment-opportunities-grid .comment-opportunity .opportunity-summary,
+.public-comment-opportunities .comment-opportunities-grid .comment-opportunity .opportunity-actions {
+  order: 0 !important;
+  margin-bottom: 0 !important;
+}

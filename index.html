@@ -63,7 +63,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=202612131200">
+    <link rel="stylesheet" href="style.css?v=202612131900">
+    <link rel="alternate" type="application/rss+xml" title="The Public Trust" href="feed.xml">
     
     <!-- Security Headers -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; frame-ancestors 'none';">
@@ -103,55 +104,75 @@
             </section>
 
             <!-- Public Comment Opportunities Section -->
-            <section class="public-comment-opportunities">
+            <section class="public-comment-opportunities" id="comment-periods">
                 <h2 class="section-title">Public Comment Opportunities</h2>
+                <p class="section-intro">Open federal and state comment periods on public land, water, and wildlife, with the soonest deadline first. Agencies must consider public comments before they finalize a rule, and a specific comment carries more weight than a form letter.</p>
                 <div class="comment-opportunities-grid">
-
-                    <a href="https://www.blm.gov/programs/planning-and-nepa/proposed-land-use-planning-regulation-revisions" target="_blank" rel="noopener" class="comment-opportunity" data-expires="2027-01-11">
+                    <article class="comment-opportunity" id="pco-fs-rangeland-rule" data-expires="2026-12-14">
                         <h3 class="opportunity-title">
-                            BLM Proposed Land Use Planning Regulation Revisions (RIN 1004-AF53)
-                        </h3>
-                        <div class="opportunity-meta">
-                            <span class="tag-major-policy">Land Use Planning</span>
-                            <span class="source">Bureau of Land Management</span>
-                            <span class="deadline">Comment By: Jan 11, 2027</span>
-                        </div>
-                    </a>
-
-                    <a href="https://www.federalregister.gov/documents/2026/11/12/2026-23033/rangeland-management" target="_blank" rel="noopener" class="comment-opportunity" data-expires="2026-12-14">
-                        <h3 class="opportunity-title">
-                            Forest Service Proposed Rangeland Management Rule
+                            <a href="https://www.federalregister.gov/documents/2026/11/12/2026-23033/rangeland-management" target="_blank" rel="noopener">Forest Service Proposed Rangeland Management Rule</a>
                         </h3>
                         <div class="opportunity-meta">
                             <span class="tag-regulatory">Grazing / National Forests</span>
                             <span class="source">U.S. Forest Service</span>
                             <span class="deadline">Comment By: Dec 14, 2026</span>
                         </div>
-                    </a>
-
-                    <a href="https://morethanjustparks.com/congressional-public-lands-score/?utm_source=morethanjustparks&utm_medium=substack&utm_campaign=scorecard_launch" target="_blank" rel="noopener" class="comment-opportunity">
-                        <h3 class="opportunity-title">
-                            Congressional Public Lands Score
-                        </h3>
-                        <div class="opportunity-meta">
-                            <span class="tag-public-lands">Public Lands</span>
-                            <span class="tag-conservation">Scorecard</span>
-                            <span class="source">More Than Just Parks</span>
+                        <p class="opportunity-summary">Would rewrite how livestock grazing is permitted on national forests and grasslands. It adds temporary and "stewardship" grazing permits, a framework for drought and wildfire response, and grazing-fee changes across 16 Western states.</p>
+                        <div class="opportunity-actions">
+                            <a class="btn-comment" href="https://www.regulations.gov/commenton/FS-2026-0199-0001" target="_blank" rel="noopener">Comment now</a>
+                            <a class="btn-read" href="https://www.federalregister.gov/documents/2026/11/12/2026-23033/rangeland-management" target="_blank" rel="noopener">Read the proposal</a>
+                            <span class="docket">Docket FS-2026-0199</span>
                         </div>
-                    </a>
-
-                    <a href="https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions" target="_blank" rel="noopener" class="comment-opportunity">
+                    </article>
+                    <article class="comment-opportunity" id="pco-ny-wma-regulations" data-expires="2026-12-14">
                         <h3 class="opportunity-title">
-                            Proposed Fish and Wildlife Regulatory Revisions (deer, crossbow, coolwater sportfish, trapping, and more)
+                            <a href="https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions" target="_blank" rel="noopener">New York Wildlife Management Area Regulations</a>
                         </h3>
                         <div class="opportunity-meta">
                             <span class="tag-state">NY</span>
-                            <span class="tag-regulatory">State Rulemaking</span>
+                            <span class="tag-regulatory">WMA Access</span>
                             <span class="source">NYSDEC</span>
-                            <span class="deadline">Comment By: See notice</span>
+                            <span class="deadline">Comment By: Dec 14, 2026</span>
                         </div>
-                    </a>
-
+                        <p class="opportunity-summary">Rewrites the area-specific rules for New York's Wildlife Management Areas, repeals outdated ones, and updates hunting access rules on Suffolk County WMAs.</p>
+                        <div class="opportunity-actions">
+                            <a class="btn-comment" href="mailto:wildlife@dec.ny.gov?subject=WMA%20regulations">Email a comment</a>
+                            <a class="btn-read" href="https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions" target="_blank" rel="noopener">Read the proposal</a>
+                            <span class="docket">Subject line: "WMA regulations"</span>
+                        </div>
+                    </article>
+                    <article class="comment-opportunity" id="pco-ny-adirondack-brook-trout" data-expires="2026-12-28">
+                        <h3 class="opportunity-title">
+                            <a href="https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions" target="_blank" rel="noopener">Adirondack Brook Trout and Baitfish Regulations</a>
+                        </h3>
+                        <div class="opportunity-meta">
+                            <span class="tag-state">NY</span>
+                            <span class="tag-regulatory">Fishing Regulations</span>
+                            <span class="source">NYSDEC</span>
+                            <span class="deadline">Comment By: Dec 28, 2026</span>
+                        </div>
+                        <p class="opportunity-summary">Would ban live baitfish in most Adirondack Park waters, with exceptions for 137 lakes and ponds and parts of 9 rivers. It would also allow preserved baitfish in all waters and standardize brook trout harvest rules in ponds.</p>
+                        <div class="opportunity-actions">
+                            <a class="btn-comment" href="https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions" target="_blank" rel="noopener">How to comment</a>
+                            <span class="docket">Subject line: "Adirondack Brook Trout Regulations"</span>
+                        </div>
+                    </article>
+                    <article class="comment-opportunity" id="pco-blm-planning-rule" data-expires="2027-01-11">
+                        <h3 class="opportunity-title">
+                            <a href="https://www.federalregister.gov/documents/2026/11/10/2026-22860/revision-of-regulations-for-planning-programming-budgeting" target="_blank" rel="noopener">BLM Proposed Land Use Planning Regulation Revisions</a>
+                        </h3>
+                        <div class="opportunity-meta">
+                            <span class="tag-major-policy">Land Use Planning</span>
+                            <span class="source">Bureau of Land Management</span>
+                            <span class="deadline">Comment By: Jan 11, 2027</span>
+                        </div>
+                        <p class="opportunity-summary">Would change how BLM writes and amends the resource management plans for its lands. Those plans decide where drilling, grazing, roads, and habitat protection go.</p>
+                        <div class="opportunity-actions">
+                            <a class="btn-comment" href="https://www.regulations.gov/commenton/BLM-2026-0298-0001" target="_blank" rel="noopener">Comment now</a>
+                            <a class="btn-read" href="https://www.federalregister.gov/documents/2026/11/10/2026-22860/revision-of-regulations-for-planning-programming-budgeting" target="_blank" rel="noopener">Read the proposal</a>
+                            <span class="docket">Docket BLM-2026-0298</span>
+                        </div>
+                    </article>
                 </div>
             </section>
 
@@ -244,7 +265,7 @@
                             </div>
                         </article>
 
-<article class="news-item" data-published="2026-12-01">
+<article class="news-item" data-published="2026-12-01" data-comment="pco-fs-rangeland-rule">
                             <h4><a href="https://www.hcn.org/articles/forest-service-plans-to-bring-livestock-back-to-retired-public-land-leases/" target="_blank" rel="noopener">Forest Service plans to bring livestock back to retired public-land leases</a></h4>
                             <div class="item-meta">
                                 <span class="date">Dec 1</span>
@@ -688,6 +709,14 @@
         <div class="container">
             <h2 class="section-title">Go Enjoy Your Public Lands</h2>
             
+            <h3 class="resource-headline">Take Action</h3>
+            <div class="links-grid">
+                <a href="https://www.congress.gov/members/find-your-member" target="_blank" rel="noopener">Find your members of Congress</a>
+                <a href="https://openstates.org/find_your_legislator/" target="_blank" rel="noopener">Find your state legislators</a>
+                <a href="https://morethanjustparks.com/congressional-public-lands-score/" target="_blank" rel="noopener">Congressional Public Lands Score</a>
+                <a href="https://www.regulations.gov/" target="_blank" rel="noopener">Search all federal comment periods</a>
+            </div>
+
             <h3 class="resource-headline">National Public Lands</h3>
             <div class="links-grid">
                 <a href="https://www.fs.usda.gov/visit/forests-and-grasslands" target="_blank" rel="noopener">U.S. Forest Service</a>
@@ -761,70 +790,15 @@
             <p class="mission-statement">
                 "Here is your country. Cherish these natural wonders, cherish the resources, cherish the history and romance as a sacred heritage." - Theodore Roosevelt
             </p>
+            <p class="footer-links">
+                <a href="#comment-periods">Comment periods</a>
+                <a href="feed.xml">RSS feed</a>
+            </p>
             <p class="last-updated">Last Updated: Dec 13, 2026</p>
         </div>
     </footer>
 
-    <script>
-        (function addDaysLeftToPCO() {
-            const deadlineEls = document.querySelectorAll(".public-comment-opportunities .deadline");
 
-            const monthMap = {
-                jan: 0,
-                feb: 1,
-                mar: 2,
-                apr: 3,
-                may: 4,
-                jun: 5,
-                jul: 6,
-                aug: 7,
-                sep: 8,
-                oct: 9,
-                nov: 10,
-                dec: 11,
-            };
-
-            const now = new Date();
-            const todayStart = new Date(
-                now.getFullYear(),
-                now.getMonth(),
-                now.getDate()
-            ).getTime();
-            const msPerDay = 24 * 60 * 60 * 1000;
-
-            deadlineEls.forEach((el) => {
-                const text = (el.textContent || "").trim();
-                if (!text || text.includes("days left to comment") || text.includes("Comment period closed")) return;
-
-                // Match: "Comment By: Mar 26, 2026"
-                const m = text.match(
-                    /\b([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})\b/
-                );
-                if (!m) return;
-
-                const mon = monthMap[m[1].toLowerCase()];
-                if (mon === undefined) return;
-
-                const day = Number(m[2]);
-                const year = Number(m[3]);
-                if (!Number.isFinite(day) || !Number.isFinite(year)) return;
-
-                // Treat deadline as end-of-day local time for "days left" math.
-                const deadlineEnd = new Date(year, mon, day + 1).getTime();
-                const daysLeft = Math.ceil((deadlineEnd - todayStart) / msPerDay) - 1;
-
-                // Hide expired items or items with 0 days left (deadline is today).
-                if (daysLeft <= 0) {
-                    const card = el.closest(".comment-opportunity");
-                    if (card) card.style.display = "none";
-                    return;
-                }
-
-                el.textContent = `${daysLeft} days left to comment`;
-            });
-        })();
-    </script>
-
-    <script src="app.js?v=202508271532"></script>
+    <script src="app.js?v=202612131900"></script>
 </body>
 </html>

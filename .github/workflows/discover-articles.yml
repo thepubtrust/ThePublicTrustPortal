@@ -60,6 +60,10 @@ jobs:
           MAX_ARTICLES: ${{ vars.MAX_ARTICLES }}
           LOOKBACK_DAYS: ${{ vars.LOOKBACK_DAYS }}
 
+      - name: Rebuild RSS feed
+        if: steps.discover.outputs.added != '0' && github.event.inputs.dry_run != 'true'
+        run: node scripts/build-feed.js
+
       - name: Open pull request
         if: steps.discover.outputs.added != '0' && github.event.inputs.dry_run != 'true' && env.PUBLISH_MODE != 'direct'
         env:
@@ -70,7 +74,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add index.html
+          git add index.html feed.xml
           git commit -m "Add $ADDED vetted articles from automated discovery"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \
@@ -85,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html feed.xml
           git commit -m "Add $ADDED vetted articles from automated discovery"
           git pull --rebase origin main
           git push origin HEAD:main

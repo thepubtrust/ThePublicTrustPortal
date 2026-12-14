@@ -12,6 +12,10 @@ class PublicTrustApp {
         this.highlightRecentArticles();
         this.sortArticlesByDate();
         this.sortPublicCommentOpportunitiesByDeadline();
+        this.updateCommentDeadlines();
+        this.addCalendarButtons();
+        this.linkStoriesToActions();
+        this.labelSourceTypes();
         this.updateTimestamp();
         this.initStateDropdown();
         this.addDynamicStyles();
@@ -301,12 +305,13 @@ class PublicTrustApp {
             const grid = document.querySelector('.comment-opportunities-grid');
             if (!grid) return;
 
-            const cards = Array.from(grid.querySelectorAll('a.comment-opportunity'));
+            const cards = Array.from(grid.querySelectorAll('.comment-opportunity'));
             if (cards.length <= 1) return;
 
             const parsed = cards.map(card => {
+                const expires = this.parseISODate(card.getAttribute('data-expires'));
                 const deadlineText = card.querySelector('.deadline')?.textContent?.trim() || '';
-                const time = this.parseDeadlineToTime(deadlineText);
+                const time = expires ? expires.getTime() : this.parseDeadlineToTime(deadlineText);
                 return { card, time };
             });
 
@@ -320,6 +325,136 @@ class PublicTrustApp {
         } catch (_) {
             // fail silently
         }
+    }
+
+    // "YYYY-MM-DD" -> local Date at midnight, or null.
+    parseISODate(value) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+    }
+
+    // Days from today to a comment card's deadline (0 = closes today), or null.
+    daysUntilDeadline(card) {
+        const deadline = this.parseISODate(card.getAttribute('data-expires'));
+        if (!deadline) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return Math.round((deadline - today) / 864e5);
+    }
+
+    // Countdown text and "closing soon" styling. Cards stay up through the
+    // whole deadline day; removeExpiredItems drops them the day after.
+    updateCommentDeadlines() {
+        document.querySelectorAll('.comment-opportunity').forEach(card => {
+            const el = card.querySelector('.deadline');
+            const days = this.daysUntilDeadline(card);
+            if (!el || days === null || days < 0) return;
+            const date = el.textContent.replace(/^[^:]*:\s*/, '').trim();
+            el.textContent = days === 0 ? 'Last day to comment'
+                : days === 1 ? '1 day left to comment'
+                : `${days} days left to comment`;
+            el.title = `Deadline: ${date}`;
+            if (days <= 7) card.classList.add('closing-soon');
+        });
+    }
+
+    // "Add to calendar" downloads an all-day .ics reminder on the deadline.
+    addCalendarButtons() {
+        const pad = n => String(n).padStart(2, '0');
+        const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+        const esc = s => s.replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
+        document.querySelectorAll('.comment-opportunity').forEach(card => {
+            const deadline = this.parseISODate(card.getAttribute('data-expires'));
+            const actions = card.querySelector('.opportunity-actions');
+            if (!deadline || !actions) return;
+            const title = card.querySelector('.opportunity-title')?.textContent.trim() || 'Public comment deadline';
+            const commentHref = card.querySelector('.btn-comment')?.href || '';
+            const link = commentHref && !commentHref.startsWith('mailto:')
+                ? commentHref : (card.querySelector('.opportunity-title a')?.href || '');
+            const next = new Date(deadline);
+            next.setDate(next.getDate() + 1);
+            const ics = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Public Trust//Comment Deadlines//EN',
+                'BEGIN:VEVENT',
+                `UID:${card.id || ymd(deadline)}@thepublictrust`,
+                `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+                `DTSTART;VALUE=DATE:${ymd(deadline)}`,
+                `DTEND;VALUE=DATE:${ymd(next)}`,
+                `SUMMARY:${esc('Comment deadline: ' + title)}`,
+                `DESCRIPTION:${esc('Last day to comment. ' + link)}`,
+                `URL:${link}`,
+                'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:Comment deadline in 2 days', 'END:VALARM',
+                'END:VEVENT', 'END:VCALENDAR'
+            ].join('\r\n');
+            const a = document.createElement('a');
+            a.className = 'btn-calendar';
+            a.textContent = 'Add to calendar';
+            a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+            a.download = `${card.id || 'comment-deadline'}.ics`;
+            const docket = actions.querySelector('.docket');
+            actions.insertBefore(a, docket);
+        });
+    }
+
+    // Put a call to action under stories that connect to something readers can do:
+    // a story with data-comment="<card id>" points to that open comment period, and
+    // legislation stories point to the reader's lawmakers.
+    linkStoriesToActions() {
+        document.querySelectorAll('.news-item').forEach(item => {
+            const meta = item.querySelector('.item-meta');
+            if (!meta) return;
+            let action = null;
+            const card = item.dataset.comment && document.getElementById(item.dataset.comment);
+            if (card) {
+                const days = this.daysUntilDeadline(card);
+                action = document.createElement('a');
+                action.href = `#${card.id}`;
+                action.textContent = days === 0 ? 'Comment period closes today →'
+                    : days === 1 ? 'Comment period closes tomorrow →'
+                    : 'Comment period open: weigh in →';
+            } else if (item.querySelector('.tag-proposed-legislation')) {
+                const isState = item.querySelector('.tag-state') && item.closest('.news-column')
+                    ?.querySelector('.column-title')?.textContent.includes('State');
+                action = document.createElement('a');
+                action.href = isState ? 'https://openstates.org/find_your_legislator/'
+                    : 'https://www.congress.gov/members/find-your-member';
+                action.target = '_blank';
+                action.rel = 'noopener noreferrer';
+                action.textContent = isState ? 'Contact your state legislators →' : 'Contact your members of Congress →';
+            }
+            if (!action) return;
+            action.className = 'take-action';
+            meta.insertAdjacentElement('afterend', action);
+        });
+    }
+
+    // Label each story by what kind of source it is, so readers can tell
+    // reporting from an agency notice, an advocacy group, or an opinion piece.
+    labelSourceTypes() {
+        const ADVOCACY = ['trcp.org', 'backcountryhunters.org', 'rmef.org', 'morethanjustparks.com',
+            'ducks.org', 'tu.org', 'nwf.org', 'muledeer.org', 'wildsheep.org', 'pheasantsforever.org',
+            'sportsmensalliance.org', 'americanhunters.org', 'publiclandsolutions.org'];
+        const AGENCY = ['myfwc.com', 'agfc.com', 'ksoutdoors.com', 'georgiawildlife.com', 'outdooralabama.com',
+            'azgfd.com', 'ndow.org', 'gf.nd.gov'];
+        const matches = (host, list) => list.some(d => host === d || host.endsWith('.' + d));
+        document.querySelectorAll('.news-item').forEach(item => {
+            const meta = item.querySelector('.item-meta');
+            const link = item.querySelector('h4 a');
+            if (!meta || !link || meta.querySelector('.source-type')) return;
+            let host = '';
+            try { host = new URL(link.href).hostname.replace(/^www\./, ''); } catch (_) { return; }
+            const column = item.closest('.news-column')?.querySelector('.column-title')?.textContent || '';
+            let type;
+            if (/\.gov$|\.state\.[a-z]{2}\.us$/.test(host) || matches(host, AGENCY)) type = ['agency', 'Agency'];
+            else if (matches(host, ADVOCACY)) type = ['advocacy', 'Advocacy group'];
+            else if (column.includes('Outdoor Writing')) type = ['opinion', 'Analysis & essays'];
+            else type = ['news', 'News'];
+            const label = document.createElement('span');
+            label.className = `source-type source-type-${type[0]}`;
+            label.textContent = type[1];
+            label.title = 'Source type';
+            meta.appendChild(label);
+        });
     }
 
     // Convert a deadline string like "Comments due: Sep 19, 2025" to a timestamp
