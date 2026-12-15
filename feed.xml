@@ -5,29 +5,13 @@
     <link>https://github.com/thepubtrust/ThePublicTrustPortal</link>
     <description>Open public comment periods and news on America's public lands, waters, and wildlife.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 01:56:35 GMT</lastBuildDate>
-    <item>
-      <title>Comment period: Forest Service Proposed Rangeland Management Rule (closes Dec 14, 2026)</title>
-      <link>https://www.regulations.gov/commenton/FS-2026-0199-0001</link>
-      <guid isPermaLink="false">comment-period:pco-fs-rangeland-rule</guid>
-      <category>Public Comment Opportunity</category>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Would rewrite how livestock grazing is permitted on national forests and grasslands. It adds temporary and &quot;stewardship&quot; grazing permits, a framework for drought and wildfire response, and grazing-fee changes across 16 Western states. Agency: U.S. Forest Service.</description>
-    </item>
-    <item>
-      <title>Comment period: New York Wildlife Management Area Regulations (closes Dec 14, 2026)</title>
-      <link>https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions</link>
-      <guid isPermaLink="false">comment-period:pco-ny-wma-regulations</guid>
-      <category>Public Comment Opportunity</category>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Rewrites the area-specific rules for New York's Wildlife Management Areas, repeals outdated ones, and updates hunting access rules on Suffolk County WMAs. Agency: NYSDEC.</description>
-    </item>
+    <lastBuildDate>Tue, 15 Dec 2026 07:17:07 GMT</lastBuildDate>
     <item>
       <title>Comment period: Park Service Proposal to Allow Hunting in Castle Mountains and Craters of the Moon National Monuments (closes Dec 16, 2026)</title>
       <link>https://www.regulations.gov/commenton/NPS-2026-0265-0001</link>
       <guid isPermaLink="false">comment-period:pco-nps-monument-hunting</guid>
       <category>Public Comment Opportunity</category>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description>Would open hunting in Castle Mountains National Monument in California and Craters of the Moon National Monument in Idaho. The states would manage the wildlife, and the Park Service could limit hunting to protect public safety, the monuments' resources, and threatened or endangered species. Agency: National Park Service.</description>
     </item>
     <item>
@@ -35,7 +19,7 @@
       <link>https://dec.ny.gov/regulatory/regulations/proposed-emergency-recently-adopted-regulations/fish-wildlife-revisions</link>
       <guid isPermaLink="false">comment-period:pco-ny-adirondack-brook-trout</guid>
       <category>Public Comment Opportunity</category>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description>Would ban live baitfish in most Adirondack Park waters, with exceptions for 137 lakes and ponds and parts of 9 rivers. It would also allow preserved baitfish in all waters and standardize brook trout harvest rules in ponds. Agency: NYSDEC.</description>
     </item>
     <item>
@@ -43,8 +27,16 @@
       <link>https://www.regulations.gov/commenton/BLM-2026-0298-0001</link>
       <guid isPermaLink="false">comment-period:pco-blm-planning-rule</guid>
       <category>Public Comment Opportunity</category>
-      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description>Would change how BLM writes and amends the resource management plans for its lands. Those plans decide where drilling, grazing, roads, and habitat protection go. Agency: Bureau of Land Management.</description>
+    </item>
+    <item>
+      <title>State set to finalize final piece of massive land conservation project in Northwest Montana</title>
+      <link>https://dailyinterlake.com/news/2026/dec/13/state-set-to-finalize-final-piece-of-massive-land-conservation-project-in-northwest-montana</link>
+      <guid isPermaLink="true">https://dailyinterlake.com/news/2026/dec/13/state-set-to-finalize-final-piece-of-massive-land-conservation-project-in-northwest-montana</guid>
+      <category>Conservation News &amp; Field Reports</category>
+      <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Daily Inter Lake, by Hailey Smalley</description>
     </item>
     <item>
       <title>Hunters and Anglers Applaud House Passage of Bipartisan Farm Bill, Urge Senate to Finish the Job</title>
@@ -77,6 +69,14 @@
       <category>National Issues</category>
       <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
       <description>KUNC / The Colorado Sun, by Mark Jaffe and Marty Lenz</description>
+    </item>
+    <item>
+      <title>Oklahoma approves new hunting and fishing rules for 2027</title>
+      <link>https://news9.com/oklahoma-city-news/oklahoma-hunting-fishing-rule-changes-2027</link>
+      <guid isPermaLink="true">https://news9.com/oklahoma-city-news/oklahoma-hunting-fishing-rule-changes-2027</guid>
+      <category>State Issues</category>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>News 9, by Cassidy Mudd</description>
     </item>
     <item>
       <title>Jeff Davis, once the face of Colorado's wolf reintroduction, tries to find his footing in Wyoming</title>
@@ -175,6 +175,14 @@
       <description>Outdoor Life, by Kris Millgate</description>
     </item>
     <item>
+      <title>Who Gets a Say in the Future of Our Public Lands?</title>
+      <link>https://blog.eastmans.com/who-gets-a-say-in-the-future-of-our-public-lands/</link>
+      <guid isPermaLink="true">https://blog.eastmans.com/who-gets-a-say-in-the-future-of-our-public-lands/</guid>
+      <category>Featured Outdoor Writing</category>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <description>by Todd Helms</description>
+    </item>
+    <item>
       <title>The Farm Bill is Here. Now Congress Needs to Pass it.</title>
       <link>https://www.trcp.org/2026/12/07/the-farm-bill-is-here-now-congress-needs-to-pass-it/</link>
       <guid isPermaLink="true">https://www.trcp.org/2026/12/07/the-farm-bill-is-here-now-congress-needs-to-pass-it/</guid>
@@ -197,6 +205,14 @@
       <category>Conservation News &amp; Field Reports</category>
       <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
       <description>Montana Outdoor, by Angela Montana</description>
+    </item>
+    <item>
+      <title>Senate Bill Would Create &quot;Land Commission&quot; Focused on the Sale of Federal Public Lands</title>
+      <link>https://fieldandstream.com/stories/conservation/public-lands-and-waters/senate-bill-pushes-for-public-land-sell-off</link>
+      <guid isPermaLink="true">https://fieldandstream.com/stories/conservation/public-lands-and-waters/senate-bill-pushes-for-public-land-sell-off</guid>
+      <category>Featured Outdoor Writing</category>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>by Travis Hall</description>
     </item>
     <item>
       <title>Ohio adds 10,400 acres of public land for hunting, fishing, recreation</title>
@@ -319,28 +335,12 @@
       <description>by Bill Hedden</description>
     </item>
     <item>
-      <title>Late-season deer hunt to manage Chronic Wasting Disease is Dec. 18-20 in select areas</title>
-      <link>https://dnr.state.mn.us/news/2026/11/30/late-season-deer-hunt-manage-chronic-wasting-disease-dec-18-20-select-areas</link>
-      <guid isPermaLink="true">https://dnr.state.mn.us/news/2026/11/30/late-season-deer-hunt-manage-chronic-wasting-disease-dec-18-20-select-areas</guid>
-      <category>State Issues</category>
-      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Minnesota DNR</description>
-    </item>
-    <item>
       <title>Seasonal motorized closures and habitat improvements support the future of Teton Canyon elk and mule deer</title>
       <link>https://idfg.idaho.gov/article/seasonal-motorized-closures-and-habitat-improvements-support-future-teton-canyon-elk-and</link>
       <guid isPermaLink="true">https://idfg.idaho.gov/article/seasonal-motorized-closures-and-habitat-improvements-support-future-teton-canyon-elk-and</guid>
       <category>Conservation News &amp; Field Reports</category>
       <pubDate>Tue, 24 Nov 2026 12:00:00 GMT</pubDate>
       <description>Idaho Fish and Game</description>
-    </item>
-    <item>
-      <title>Community effort aims to restore part of a Utah mule deer migration corridor</title>
-      <link>https://www.upr.org/environment/2026-11-20/community-effort-aims-to-restore-part-of-a-utah-mule-deer-migration-corridor</link>
-      <guid isPermaLink="true">https://www.upr.org/environment/2026-11-20/community-effort-aims-to-restore-part-of-a-utah-mule-deer-migration-corridor</guid>
-      <category>Conservation News &amp; Field Reports</category>
-      <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Utah Public Radio, by Isabelle Burky</description>
     </item>
     <item>
       <title>Oil and gas leases in western Wyoming mountains threaten treasured wildlife habitat</title>
