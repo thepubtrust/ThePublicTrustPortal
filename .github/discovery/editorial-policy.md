@@ -73,3 +73,11 @@ undercuts hunters costs the site's credibility.
 - Headline must be the article's actual headline, not a rewrite.
 - No duplicates of stories already on the site, including the same story from a
   different outlet unless the new piece adds substantial new reporting.
+
+## Do not publish (owner decisions)
+
+Never add these specific stories, even if they pass every other check:
+
+- https://www.kolotv.com/2026/12/08/sportsmens-groups-urge-house-pass-northern-nevada-lands-bill-opposition-grows-over-utah-commission-provisions/
+  (KOLO, "Sportsmen's groups urge House to pass Northern Nevada lands bill as
+  opposition grows over Utah, commission provisions"). Owner declined, 2026-12-15.
