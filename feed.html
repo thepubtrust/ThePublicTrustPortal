@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Follow The Public Trust by RSS</title>
+    <link rel="alternate" type="application/rss+xml" title="The Public Trust" href="feed.xml">
+    <style>
+        :root { --bg: #FAF7F0; --text: #1f2a1f; --muted: #5b6159; --accent: #4a6741; --card: #ffffff; --line: #EAE7DC; --note: #EAF2F9; }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #161a16; --text: #ece9e1; --muted: #a9ada5; --accent: #8BA17A; --card: #1f241f; --line: #2c322c; --note: #1d2733; }
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, "Segoe UI", Inter, Roboto, sans-serif; }
+        main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+        a { color: var(--accent); }
+        h1 { margin: 0 0 4px; font-size: 1.8rem; color: var(--accent); }
+        .lede { margin: 0 0 16px; color: var(--muted); }
+        .note { background: var(--note); border-radius: 8px; padding: 14px 16px; margin-bottom: 24px; }
+        .note p { margin: 0 0 10px; }
+        .copy-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .copy-row input { flex: 1 1 240px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); font: inherit; font-size: .9rem; }
+        .copy-row button { padding: 8px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+        h2.section { font-size: 1.1rem; margin: 0 0 12px; }
+        .item { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+        .item h3 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.35; }
+        .item h3 a { color: inherit; text-decoration-color: var(--accent); }
+        .cat { display: block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); margin-bottom: 4px; }
+        .meta { font-size: .85rem; color: var(--muted); }
+    </style>
+</head>
+<body>
+<main>
+    <p><a href="./">&larr; Back to The Public Trust</a></p>
+    <h1>Follow by RSS</h1>
+    <p class="lede">Open public comment periods and news on America's public lands, waters, and wildlife.</p>
+    <div class="note">
+        <p><strong>How to subscribe:</strong> copy the feed address below and paste it into a feed reader such as Feedly, Inoreader or NetNewsWire. New stories and comment deadlines will show up there automatically.</p>
+        <div class="copy-row">
+            <input id="feed-url" type="text" readonly aria-label="Feed address">
+            <button id="copy-btn" type="button">Copy address</button>
+        </div>
+    </div>
+    <h2 class="section">What's in the feed</h2>
+    <div id="items"><p class="meta">Loading&hellip;</p></div>
+</main>
+<script>
+(function () {
+    var feedUrl = new URL('feed.xml', location.href).href;
+    var input = document.getElementById('feed-url');
+    var btn = document.getElementById('copy-btn');
+    input.value = feedUrl;
+    btn.addEventListener('click', function () {
+        function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy address'; }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(feedUrl).then(done, function () { input.select(); });
+        } else { input.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+    });
+
+    var box = document.getElementById('items');
+    fetch('feed.xml', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(function (text) {
+            var doc = new DOMParser().parseFromString(text, 'application/xml');
+            var items = doc.querySelectorAll('channel > item');
+            box.textContent = '';
+            items.forEach(function (it) {
+                var get = function (tag) { var n = it.querySelector(tag); return n ? n.textContent : ''; };
+                var art = document.createElement('article'); art.className = 'item';
+                var cat = document.createElement('span'); cat.className = 'cat'; cat.textContent = get('category');
+                var h = document.createElement('h3');
+                var a = document.createElement('a'); a.textContent = get('title'); a.rel = 'noopener'; a.target = '_blank';
+                var link = get('link'); if (/^https?:\/\//.test(link)) a.href = link;
+                h.appendChild(a);
+                var meta = document.createElement('div'); meta.className = 'meta';
+                var d = new Date(get('pubDate'));
+                var parts = [get('description')];
+                if (!isNaN(d)) parts.unshift(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
+                meta.textContent = parts.filter(Boolean).join(' · ');
+                art.appendChild(cat); art.appendChild(h); art.appendChild(meta);
+                box.appendChild(art);
+            });
+            if (!items.length) box.innerHTML = '<p class="meta">The feed is empty right now.</p>';
+        })
+        .catch(function () {
+            box.innerHTML = '<p class="meta">Couldn\'t load the feed preview. The feed address above still works in any feed reader.</p>';
+        });
+})();
+</script>
+</body>
+</html>
