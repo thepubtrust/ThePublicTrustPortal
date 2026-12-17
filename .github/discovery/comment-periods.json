@@ -1,12 +1,13 @@
 {
-  "_comment": "Settings for .github/scripts/find-comment-periods.mjs, which finds open comment periods in the Federal Register. agencies are Federal Register agency slugs. Proposed rules from these agencies are kept unless their title matches exclude_title_terms. Notices are kept only if their title matches notice_include_terms. priority_terms rank candidates, and the top max_cards_per_run become cards. The rest are listed in the report.",
+  "_comment": "Settings for .github/scripts/find-comment-periods.mjs, which finds open comment periods in the Federal Register. agencies are Federal Register agency slugs. Proposed rules from these agencies are kept unless their title matches exclude_title_terms. Notices are kept only if their title matches notice_include_terms. priority_terms rank candidates, and the top max_cards_per_run become cards. The rest are listed in the report. NOAA (national-oceanic-and-atmospheric-administration) is included for saltwater recreational fishing rules; commercial permit notices are excluded.",
   "agencies": [
     "land-management-bureau",
     "forest-service",
     "fish-and-wildlife-service",
     "national-park-service",
     "reclamation-bureau",
-    "engineers-corps"
+    "engineers-corps",
+    "national-oceanic-and-atmospheric-administration"
   ],
   "exclude_title_terms": [
     "information collection",
@@ -24,7 +25,13 @@
     "restricted area",
     "danger zone",
     "regulated navigation",
-    "safety zone"
+    "safety zone",
+    "exempted fishing",
+    "experimental fishing permit",
+    "fishery permits",
+    "letters of acknowledgment",
+    "marine mammal",
+    "take of marine"
   ],
   "notice_include_terms": [
     "land management plan",
@@ -72,7 +79,10 @@
     "endangered species status": 2,
     "threatened species status": 2,
     "critical habitat": 2,
-    "shooting": 5
+    "shooting": 5,
+    "recreational": 5,
+    "red snapper": 3,
+    "striped bass": 3
   },
   "max_cards_per_run": 6
 }

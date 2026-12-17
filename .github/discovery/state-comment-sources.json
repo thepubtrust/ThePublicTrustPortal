@@ -1,0 +1,47 @@
+{
+  "_comment": "Where the twice-weekly comment-period check looks beyond the Federal Register. States have no shared register, so the routine searches each domain (site:domain \"public comment\" OR \"comment period\" OR \"proposed regulations\") and verifies each opening on the agency's own page. Edit freely. A 403 when fetched by a bot is normal for some agency sites; use search results and agency news releases instead. action_alert_sources are hunting and angling groups whose action alerts often flag comment periods first; always confirm the deadline on the agency's own page and link the agency, not the alert.",
+  "core_states": {
+    "MT": { "wildlife": "fwp.mt.gov", "land_board": "dnrc.mt.gov" },
+    "WY": { "wildlife": "wgfd.wyo.gov", "land_board": "lands.wyo.gov" },
+    "ID": { "wildlife": "idfg.idaho.gov", "land_board": "idl.idaho.gov" },
+    "CO": { "wildlife": "cpw.state.co.us", "land_board": "slb.colorado.gov" },
+    "UT": { "wildlife": "wildlife.utah.gov", "land_board": "trustlands.utah.gov" },
+    "NV": { "wildlife": "ndow.org" },
+    "NM": { "wildlife": "wildlife.dgf.nm.gov", "land_board": "nmstatelands.org" },
+    "AZ": { "wildlife": "azgfd.com", "land_board": "land.az.gov" },
+    "OR": { "wildlife": "myodfw.com" },
+    "WA": { "wildlife": "wdfw.wa.gov", "land_board": "dnr.wa.gov" },
+    "CA": { "wildlife": "wildlife.ca.gov", "commission": "fgc.ca.gov" },
+    "AK": { "wildlife": "adfg.alaska.gov" }
+  },
+  "rotating_states": {
+    "SD": "gfp.sd.gov",
+    "ND": "gf.nd.gov",
+    "NE": "outdoornebraska.gov",
+    "KS": "ksoutdoors.com",
+    "TX": "tpwd.texas.gov",
+    "MN": "dnr.state.mn.us",
+    "WI": "dnr.wisconsin.gov",
+    "MI": "michigan.gov/dnr",
+    "IA": "iowadnr.gov",
+    "MO": "mdc.mo.gov",
+    "PA": ["pgc.pa.gov", "fishandboat.com"],
+    "NY": "dec.ny.gov",
+    "VA": "dwr.virginia.gov",
+    "NC": "ncwildlife.gov",
+    "GA": "georgiawildlife.com",
+    "TN": "tn.gov/twra",
+    "KY": "fw.ky.gov",
+    "FL": "myfwc.com"
+  },
+  "rotation_rule": "Each check covers all core_states plus 6 rotating_states, continuing in list order from where the previous check stopped, so every rotating state is covered about every 1.5 weeks.",
+  "action_alert_sources": [
+    "backcountryhunters.org",
+    "trcp.org",
+    "rmef.org",
+    "ducks.org",
+    "nwf.org",
+    "montanawildlife.org",
+    "fishwildlife.org"
+  ]
+}
